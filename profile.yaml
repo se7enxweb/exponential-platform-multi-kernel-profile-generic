@@ -1,0 +1,22 @@
+# Exponential Platform Multi-Kernel Bridge profile: Any HTTP application (proxy only, no companion). Schema: profile.schema.json (schema 1).
+schema: 1
+name: generic
+kernel: generic
+description: Any HTTP application (proxy only, no companion)
+versions:
+  '*': supported
+transport:
+  type: http
+identity: none
+cookies: path
+cache_tag_header: auto
+conformance:
+  probes:
+  - name: front page
+    path: /
+    expect:
+      status:
+      - 200
+      - 301
+      - 302
+  p95_ms: 1000
