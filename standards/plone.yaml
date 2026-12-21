@@ -1,0 +1,27 @@
+# Exponential Platform Multi-Kernel Bridge reference profile: Plone (WSGI, Zope), proxied over HTTP; standards only (MKB-R35). Schema 1.
+schema: 1
+name: plone
+kernel: plone
+description: Plone (WSGI, Zope), proxied over HTTP; standards only
+versions:
+  '*': supported
+transport:
+  type: http
+identity: oauth
+cookies: path
+cache_tag_header: auto
+conformance:
+  probes:
+  - name: front page
+    path: /
+    expect:
+      status:
+      - 200
+      body_contains: <html
+  - name: redirect to the front page
+    path: /old
+    expect:
+      status:
+      - 301
+      - 302
+  p95_ms: 1000
