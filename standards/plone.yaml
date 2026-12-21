@@ -1,8 +1,9 @@
-# Exponential Platform Multi-Kernel Bridge reference profile: Plone (WSGI, Zope), proxied over HTTP; standards only (MKB-R35). Schema 1.
+# Exponential Platform Multi-Kernel Bridge reference profile: Plone 6 (WSGI, Zope), proxied over HTTP; standards only (MKB-R35). Schema 1.
+# The probes hold for a Plone site with the id "Plone" (the default of a new site), Classic UI.
 schema: 1
 name: plone
 kernel: plone
-description: Plone (WSGI, Zope), proxied over HTTP; standards only
+description: Plone 6 (WSGI, Zope), proxied over HTTP; standards only
 versions:
   '*': supported
 transport:
@@ -12,16 +13,22 @@ cookies: path
 cache_tag_header: auto
 conformance:
   probes:
-  - name: front page
-    path: /
+  - name: site front page
+    path: /Plone
     expect:
       status:
       - 200
       body_contains: <html
-  - name: redirect to the front page
-    path: /old
+  - name: login form
+    path: /Plone/login
     expect:
       status:
-      - 301
+      - 200
+      body_contains: __ac_name
+  - name: anonymous visitor sent to the login
+    path: /Plone/@@overview-controlpanel
+    expect:
+      status:
       - 302
+  missing_path: /Plone/__mkb_conformance_missing__
   p95_ms: 1000
