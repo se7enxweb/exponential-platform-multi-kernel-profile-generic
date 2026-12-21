@@ -1,6 +1,6 @@
 {
     "name": "se7enxweb/exponential-platform-multi-kernel-profile-generic",
-    "description": "Exponential Platform Multi-Kernel Bridge profile for Any HTTP application (proxy only, no companion): supported versions, transport and conformance probes.",
+    "description": "Generic profiles for the Exponential Platform Multi-Kernel bundle: bring any PHP app, Python WSGI or ASGI app, Ruby Rack app or Plone site behind Exponential Platform through its proxy path, with routing, signed identity, cache tags and conformance checks. JSON Schema validated.",
     "type": "exponential-mkb-profile",
     "license": "GPL-2.0-or-later",
     "homepage": "https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-generic",
@@ -17,11 +17,21 @@
         }
     ],
     "keywords": [
+        "cms",
+        "composer",
         "exponential",
-        "platform",
+        "exponential-platform",
+        "generic",
         "multi-kernel",
+        "php",
+        "platform",
+        "plone",
         "profile",
-        "generic"
+        "python",
+        "rack",
+        "ruby",
+        "symfony",
+        "wsgi"
     ],
     "require": {
         "php": ">=7.4"

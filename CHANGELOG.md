@@ -2,7 +2,7 @@
 
 ## Unreleased (1.x)
 
-Nothing is released yet. Profile schema 1.
+Profile schema 1.
 
 - Updated: The Plone profile probes a real Plone 6 site (front page, login form, the anonymous redirect
   to the login, missing page) instead of a fixture's paths.
